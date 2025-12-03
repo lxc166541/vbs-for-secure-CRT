@@ -1,0 +1,36 @@
+' Prompt for VLAN number input
+Dim vlanNumber
+vlanNumber = InputBox("Enter VLAN:", "VLAN Input")
+
+' Check if the user entered a VLAN number
+If vlanNumber <> "" Then
+    ' Prompt for port number input
+    Dim portNumber
+    portNumber = InputBox(" Port number: ", "Port Input")
+
+    ' Check if the user entered a port number
+    If portNumber <> "" Then
+        ' Formulate the commands with the input VLAN and port numbers
+        Dim command1, command2, command3, command4, command5, command6, command7
+        command1 = "benchmark create reflector name REFLECT-" & vlanNumber & " port " & portNumber & vbCr
+        command2 = "benchmark reflector set name REFLECT-" & vlanNumber & " vendor-type other" & vbCr
+        command3 = "benchmark reflector enable name REFLECT-" & vlanNumber & vbCr
+        command4 = "benchmark test create name REFLECT-" & vlanNumber & " vtag-stack " & vlanNumber & vbCr
+        command5 = "benchmark enable" & vbCr
+        command6 = "benchmark test enable name REFLECT-" & vlanNumber & vbCr
+        command7 = "benchmark show" & vbCr
+
+        ' Send the commands to SecureCRT
+        crt.Screen.Send command1
+        crt.Screen.Send command2
+        crt.Screen.Send command3
+        crt.Screen.Send command4
+        crt.Screen.Send command5
+        crt.Screen.Send command6
+        crt.Screen.Send command7
+    Else
+        MsgBox "No port number entered. Script aborted."
+    End If
+Else
+    MsgBox "No VLAN number entered. Script aborted."
+End If
