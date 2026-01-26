@@ -1,0 +1,27 @@
+' Prompt for VLAN number input
+Dim vlanNumber
+vlanNumber = InputBox(" VLAN: ", "VLAN Input")
+
+' Check if the user entered a VLAN number
+If vlanNumber <> "" Then
+    ' Formulate the commands with the input VLAN number
+    Dim command1, command2, command3, command4, command5, command6
+    command1 = "benchmark test disable name REFLECT-" & vlanNumber & vbCr
+    command2 = "benchmark test delete name REFLECT-" & vlanNumber & vbCr
+    command3 = "benchmark reflector disable name REFLECT-" & vlanNumber & vbCr
+    command4 = "benchmark delete name REFLECT-" & vlanNumber & vbCr
+    command5 = "benchmark disable" & vbCr
+    command6 = "benchmark show" & vbCr
+
+    ' Send the commands to SecureCRT
+    crt.Screen.Send command1
+    crt.Screen.Send command2
+    crt.Screen.Send command3
+    crt.Screen.Send command4
+    crt.Screen.Send command5
+    crt.Screen.Send command6
+Else
+    MsgBox "No VLAN number entered. Script aborted."
+End If
+
+MsgBox "You're the FUCKING MAN!!!"
